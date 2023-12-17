@@ -16,6 +16,7 @@ For software issues unambiguously related to one of the other repos (e.g. [LAST_
 4. If the issue does not exist, then open a new issue.
 5. Give meaningful names to issues. For example "*mount problem*" is not a meaningful name, however, "*Mount 3 failed going home*" or "*mount does not reach the requested target*" are good names. If the issue is specific of a particular piece of hardware e.g Mount 3 camera 2, say that explicitly in the title.  
 6. If a problem appeared after some steps have been performed, describe them. If the mount didn't behave, for example, describe in which state and position it was, and what it should have done. If there are software error messages, copy them.
+In general provide full information that enable to reproduce the problem, including computer name, git branch, etc.
 7. Whenever an issue is or might be related to another one, **reference it**. The correct way to do it is to write in the ticket text **#** + issue number, e.g. [#1](https://github.com/blumzi/LAST_issues/issues/1) for issues in this repository, or the full url to the issue https://github.com/EastEriq/LAST_XerxesMount/issues/7 if on another repository.
 8. Use [labels](https://github.com/blumzi/LAST_issues/issues/labels), if meaningful.
 
