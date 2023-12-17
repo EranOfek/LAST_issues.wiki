@@ -23,6 +23,8 @@ For software issues unambiguously related to one of the other repos (e.g. [LAST_
 
 - Mark duplicates when found and quote duplicated issue #
 - Set labels and assign the issue to who can take care of it, if relevant
+- When committing code to the repos, which addresses an issue, **include the issue url** in the commit message. Github will recognize it
+  across repos, and add a line of reference in the issue conversation. This is very useful for tracking changes!
 - Close the issues which have been certainly resolved
 
 
