@@ -1,8 +1,8 @@
 # Welcome to the LAST_issues wiki! #
 
-The purpose of this repository is to handle LAST system/hardware/software bug reports, with the exclusion of AstroPack.
+The purpose of this repository is to describe and track all sorts of problems encountered in LAST, like plant/system issues, hardware failures, software bugs.
 
-For AstroPack/pipeline related issues use the <a href="https://github.com/EranOfek/AstroPack">AstroPack github</a>.
+(For AstroPack/pipeline related bugs use the <a href="https://github.com/EranOfek/AstroPack/issues">AstroPack issues</a> tracker instead).
 
 For software issues unambiguously related to one of the other repos (e.g. [LAST_OCS](https://github.com/PolishookDavid/LAST_OCS), [LAST_XerxesMount](https://github.com/EastEriq/LAST_XerxesMount), [LAST_QHYccd](https://github.com/EastEriq/https://github.com/EastEriq/LAST_XerxesMount), etc.), open the issue there. If uncertain, it is ok to open the issue here, someone will look at it and eventually transfer to the specific repository.
 
