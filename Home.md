@@ -19,7 +19,7 @@ For software issues unambiguously related to one of the other repos (e.g. [LAST_
 7. Whenever an issue is or might be related to another one, **reference it**. The correct way to do it is to write in the ticket text **#** + issue number, e.g. [#1](https://github.com/blumzi/LAST_issues/issues/1) for issues in this repository, or the full url to the issue https://github.com/EastEriq/LAST_XerxesMount/issues/7 if on another repository.
 8. Use [labels](https://github.com/blumzi/LAST_issues/issues/labels), if meaningful.
 
-## For issue maintatiners:
+## For issue maintainers:
 
 - Mark duplicates when found and quote duplicated issue #
 - Set labels and assign the issue to who can take care of it, if relevant
