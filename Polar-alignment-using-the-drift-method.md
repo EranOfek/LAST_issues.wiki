@@ -18,10 +18,18 @@ DB = db.Db;
 DB.connect;
 DB.useDB('last');
 % set the JD range to use the specific nights you want to use
+MinJD = 2460715;
+MaxJD = 2460780;
 % set also the mount number
-T=DB.query('SELECT * FROM visit_images WHERE jd_start>2460715 AND jd_start<2460780 AND mountnum=1');
+MountNum = 1;
 
-[Res]=celestial.coo.polar_alignment(T.m_ha./RAD, T.m_dec./RAD, T.gm_ratey, -T.gm_ratex, 30.04./RAD);
+XDir     = -1;  % RA direction of camera X axis
+YDir     = 1;   % Dec direction of camera Y axis
+
+Query = sprintf('SELECT * FROM visit_images WHERE jd_start>%f AND jd_start<%f AND mountnum=%d', MinJD, MaxJD, MountNum);
+T=DB.query(Query);
+
+[Res]=celestial.coo.polar_alignment(T.m_ha./RAD, T.m_dec./RAD, YDir.*T.gm_ratey, XDir.*T.gm_ratex, 'MaxScan',1);
 Res.BestDAlt
 Res.BestDAz
 ```
