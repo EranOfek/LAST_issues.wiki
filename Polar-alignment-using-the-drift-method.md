@@ -2,9 +2,10 @@
 
 # Context
 
-To polar align the LAST mount we can use two kinds of methods.
+To polar align the LAST mount, we can use two kinds of methods.
 The first technique is the <a href="">pole method</a> and the second technique is the _drift method_ described in this page.
 
+Note that a pointing model must follow each polar alignment process.
 
 ## Instructions
 
@@ -36,4 +37,6 @@ Res.BestDAz
 
 Res.BestDAz and Res.BestDAlt contains the shifts (in degrees) you have to apply to the mount in the Az and Alt directions, respectively.
 Convert this shifts to screw rotation...
+
+* Run <a href="">pointing model</a>
 
