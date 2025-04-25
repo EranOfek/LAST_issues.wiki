@@ -1,11 +1,11 @@
-### Polar Alignment using the drift method
+# Polar Alignment using the drift method
 
 To polar align the LAST mount, we can use two kinds of methods.
 The first technique is the <a href="">pole method</a> and the second technique is the _drift method_ described in this page.
 
 Note that a pointing model must follow each polar alignment process.
 
-# Drift method explained
+## Drift method explained
 
 The idea behind the drift method is simple: a telescope in which the RA axis deviates from the polar axis will show deviations from perfect tracking. These deviations depend on the target position and the deviation (in Az and Alt).
 Therefore, one can invert the problem and find the RA axis deviation from the polar axis from the tracking errors as a function of sky position.
