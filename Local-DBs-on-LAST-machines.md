@@ -18,6 +18,11 @@ checking the server status:
 restarting the server:  
 `> systemctl restart clickhouse-server`  
 
+The server parameters are mostly concentrated in 3 configuration files:  
+/etc/clickhouse-server/config.xml  
+/etc/clickhouse-server/users.xml  
+/etc/clickhouse-server/config.d/allow_attach.xml  
+
 The server carries 2 DBs:  
 -- _last_: science data  
 -- _observatory_operation_: observatory performance data (in particular, employed for daily/weekly/monthly status reports)  
