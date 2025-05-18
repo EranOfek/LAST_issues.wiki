@@ -6,4 +6,36 @@
 
 # ClickHouse DBs
 
+* a ClickHouse DB is useful when:  
+
+-- one needs to keep more than ~ 10(10) lines in a table  
+-- there is no need to change the data once it is written to a table  
+
+* currently a CH server runs as a system service on last0:  
+
+checking the server status:  
+`> systemctl status clickhouse-server`  
+restarting the server:  
+`> systemctl restart clickhouse-server`  
+
+The server carries 2 DBs:  
+-- _last_: science data  
+-- _observatory_operation_: observatory performance data (in particular, employed for daily/weekly/monthly status reports)  
+
+Ingestion of data to the CH DBs is done from the privileged (default) user from dedicated _Matlab_ and _python_ routines.
+Queries can be issued either from _Matlab_ (with **db.Db** class objects) or from a command-line client from an unprivileged user with read permission only, e.g.:
+
+`> clickhouse-client --user *** --password ***`  
+`>> show databases `  
+`>> use last`  
+`>> show tables`  
+`>> select top 3 * from diff_src where cropid == 2`  
+
+
+
+
+
+
 # Postgres DBs 
+
+* currently employed for meteorological data  
