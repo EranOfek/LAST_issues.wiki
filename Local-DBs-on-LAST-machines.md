@@ -23,7 +23,7 @@ The server parameters are mostly concentrated in 3 configuration files:
 /etc/clickhouse-server/users.xml  
 /etc/clickhouse-server/config.d/allow_attach.xml  
 
-The allow_attach.xml file currently contains only 1 setting: _max_suspicious_broken_parts _= 100, which is important for auto-recovery of the server in case of a sudden machine reboot during DB operations.  
+The allow_attach.xml file currently contains only 1 setting: _max_suspicious_broken_parts_= 100, which is important for auto-recovery of the server in case of a sudden machine reboot during DB operations.  
 
 The server carries 2 DBs:  
 -- _last_: science data  
