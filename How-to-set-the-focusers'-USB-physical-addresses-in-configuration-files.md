@@ -11,7 +11,7 @@ udevadm info --name `ls /dev/ttyACM*` | grep ID_PATH=|cut -d= -f2
 ```
 The result you get (e.g. `pci-0000:48:00.0-usb-0:2:1.0`) is the address you have to put in the corresponding focuser config file.
 
-- connect the second focuser, run the command again and get the address of the second focuser; write that in the second configuration file.
+  - connect the second focuser, run the command again and get the address of the second focuser; write that in the second configuration file.
 
 ### if cables are already plugged and you can't change them
 
