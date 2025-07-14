@@ -22,7 +22,7 @@ In general provide full information that enable to reproduce the problem, includ
 
 ## For issue maintainers:
 
-- Mark duplicates when found and quote duplicated issue #
+- Mark duplicates when found, and quote the duplicated issue #
 - Set labels and assign the issue to who can take care of it, if relevant
 - When committing code to the repos, which addresses an issue, **include the issue url** in the commit message. Github will recognize it
   across repos, and add a line of reference in the issue conversation. This is very useful for tracking changes!
