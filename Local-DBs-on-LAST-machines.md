@@ -38,7 +38,7 @@ Queries can be issued either from _Matlab_ (with **db.Db** class objects) or fro
 `>> show tables`  
 `>> select top 3 * from diff_src where cropid == 2`  
 
-## Syncing a DB table from LAST node to the WIS network
+## Syncing a DB table from local LAST nodes to the WIS network
 
 1. Create a mirror table at **euclid** from **last0** (bash commands):
 
