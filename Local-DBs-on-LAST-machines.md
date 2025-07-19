@@ -40,10 +40,42 @@ Queries can be issued either from _Matlab_ (with **db.Db** class objects) or fro
 
 ## Syncing a DB table from LAST node to the WIS network
 
+1. Create a mirror table at **euclid** from **last0** (bash commands):
 
+SERVER="euclid"  
+USER=" "  
+PASSWORD=" "  
+DB="last"   
+TABLE="diff_src"  
+TARGET_TABLE="diff_src"  
+clickhouse-client --user "$USER" --password "$PASSWORD" --query "SHOW CREATE TABLE $DB.$TABLE" > tmp_create.sql  
+sed -i "s/CREATE TABLE $DB.$TABLE/CREATE TABLE $DB.$TARGET_TABLE/" tmp_create.sql  
+clickhouse-client --host "$SERVER2" --user "$USER" --password "$PASSWORD" < tmp_create.sql  
+rm tmp_create.sql 
 
+2. Make a syncing executable script file _sync_table.sh_:
 
+#!/bin/bash  
+SERVER="euclid"  
+DB="last"   
+TABLE="diff_src"   
+USER=" "   
+PASSWORD=" "   
+MAX_JD=$(clickhouse-client --host "$SERVER" --user "$USER" --password "$PASSWORD" --query "SELECT max(jd) FROM $DB.$TABLE")  
+echo "Max jd on euclid: $MAX_JD"  
+clickhouse-client --user "$USER" --password "$PASSWORD"  --query "SELECT * FROM $DB.$TABLE WHERE jd > $MAX_JD FORMAT Native" \
+| clickhouse-client --host "$SERVER" --user "$USER" --password "$PASSWORD" --query "INSERT INTO $DB.$TABLE FORMAT Native"   
+echo "Data successfully pushed to euclid" 
+   
+3. Make a **cron** task to run the script every 5 minutes:
 
+> crontab -e 
+
+add line:
+
+*/5 * * * * cd /home/ocs/my_scripts_folder/ && ./sync_table.sh 2>&1 1>>sync_table.log &
+
+and exit. 
 
 # Postgres DBs 
 
