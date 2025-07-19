@@ -38,6 +38,8 @@ Queries can be issued either from _Matlab_ (with **db.Db** class objects) or fro
 `>> show tables`  
 `>> select top 3 * from diff_src where cropid == 2`  
 
+## Syncing a DB table from LAST node to the WIS network
+
 
 
 
