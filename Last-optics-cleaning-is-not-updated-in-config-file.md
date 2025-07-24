@@ -1,0 +1,1 @@
+Last optics cleaning is not updated in config file
