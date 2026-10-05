@@ -41,8 +41,8 @@ never the partner machine's autofs mounts.
 
 # Usage
 
-The tool is distributed by _last-tool_ (LAST_tools `c86291c`, available once the
-package is rebuilt and installed). It is **not** run from cron: cleaning is manual for
+The tool is distributed by _last-tool_ (LAST_tools `c86291c`), installed on all 20 LAST
+machines since 2026-10-05 (package `1.0.9774.12162`). It is **not** run from cron: cleaning is manual for
 now, to be revisited after the new pipeline has run for 1–2 months.
 
 Preview on every machine (deletes nothing):
