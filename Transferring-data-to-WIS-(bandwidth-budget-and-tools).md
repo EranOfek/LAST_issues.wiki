@@ -46,13 +46,19 @@ was introduced. Keep the parallelism of a single run below the remote
 
 ## `last-backup` — pipeline products to euclid
 
-Launched **by the pipeline itself**, once per visit (`DemonLAST` / `PipelineDemon`,
-`Args.Backup`): `last-backup --source <procdir> &`. There is no watcher process.
-A `cron` entry sweeps whatever was left behind:
+Launched once per visit, from two places: **by the pipeline itself**
+(`DemonLAST` / `PipelineDemon`, `Args.Backup`): `last-backup --source <procdir> &`, and
+by the **`last-products-watcher`** systemd service (active on all 20 machines), which
+starts `last-backup` as soon as a visit's `.status` gets its `ready-for-transfer` line.
+A daily `cron` entry (user `ocs`) sweeps whatever was left behind and removes local
+visits already transferred:
 
 ```
-0 6 * * * /usr/local/share/last-tool/bin/last-backup -p 10 --remove
+0 6 * * * /usr/local/share/last-tool/bin/last-backup --remove
 ```
+
+(last01e/w and last02e/w still carry an older `-p 10` in this line; under the
+bandwidth budget `-p` is ignored, see below.)
 
 Relevant flags (defaults are the production values):
 
