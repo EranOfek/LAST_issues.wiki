@@ -9,13 +9,13 @@ Tools that delete data have a dry-run option; use it first.
 # Data management
 
 Moving, copying, compressing and removing images and pipeline products on the
-LAST machines. State as of 2026-10-05 (_last-tool_ `1.0.9774.12162` on all 20 machines).
+LAST machines. State as of 2026-10-05 (_last-tool_ `1.0.9774.19624` on all 20 machines).
 
 | Tool | What it does | How it runs | Removes data | Details |
 |---|---|---|---|---|
 | `last-backup` | Copies pipeline products (`proc/` visits, without the individual `Image`/`Mask`/`PSF` files and `raw/`) to euclid and stamps the visit's `.status` as `transfered`. With `--remove`, deletes local visits that are already transferred and older than 36 h. | Per visit, by the pipeline and by `last-products-watcher`; daily cron sweep `last-backup --remove` at 06:00 | yes, with `--remove` | [Transferring data to WIS](Transferring-data-to-WIS-(bandwidth-budget-and-tools)#last-backup--pipeline-products-to-euclid), [LAST_tools wiki](https://github.com/blumzi/LAST_tools/wiki/tools#last-backup) |
 | `last-products-watcher` | Watches the data disks and starts `last-backup` as soon as a visit's `.status` says `ready-for-transfer`. | systemd service, always on | no | [LAST_tools wiki](https://github.com/blumzi/LAST_tools/wiki/services) |
-| `last-products-catchup` | Starts `last-backup` for every visit that is `ready-for-transfer` but was never transferred (e.g. after a link outage). | Manual, not scheduled | no | `--help`; broken until the fix for [LAST_tools #72](https://github.com/blumzi/LAST_tools/issues/72) is installed |
+| `last-products-catchup` | Starts `last-backup` for every visit that is `ready-for-transfer` but was never transferred (e.g. after a link outage). | Manual, not scheduled | no | `--help` |
 | `last-products-reconcile` | For visits still marked "not transferred", checks whether their files are in fact already on euclid (same names and sizes) and, with `--go`, writes the missing `transfered` stamp instead of sending them again. Never transfers, never deletes. | Manual | no | `--help`, [#230](https://github.com/EranOfek/LAST_issues/issues/230) |
 | `last-moveRAW2external` | Moves `raw/` directories of one camera, for a given year/month(s)/day(s), to marvin (rate-limited rsync, local copy removed after transfer). | Manual, or as `last-moveraw@` systemd units (LAST_Ansible) | yes, after a successful transfer | [Transferring data to WIS](Transferring-data-to-WIS-(bandwidth-budget-and-tools)#last-moveraw2external--raw-archive-to-marvin) |
 | `last-copyCALIB2external` | Copies a camera's `calib/` directory to marvin. In a separate prune mode, removes old non-dark calibration files that are confirmed to be on marvin. | Manual | yes, only in prune mode with `--delete` | [Transferring data to WIS](Transferring-data-to-WIS-(bandwidth-budget-and-tools)#last-copycalib2external--calibration-frames-to-marvin) |
