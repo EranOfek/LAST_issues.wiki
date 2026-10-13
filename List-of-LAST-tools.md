@@ -25,7 +25,15 @@ LAST machines. State as of 2026-10-05 (_last-tool_ `1.0.9774.19624` on all 20 ma
 | `last-remove-unreducible-raw` | Deletes science raw images in `new/` that can never be reduced (their run of consecutive counters is shorter than 10), with guards for images waiting in other directories, recent moves and running jobs. | Manual | yes | [Removing unreducible raw images from new](Removing-unreducible-raw-images-from-new), [#236](https://github.com/EranOfek/LAST_issues/issues/236) |
 | `last-requeue-failed` | Moves files from a camera's `failed/` back into `new/` (newer than a given time), so the pipeline processes them again. | Manual | no (moves only) | [LAST_tools wiki](https://github.com/blumzi/LAST_tools/wiki/tools#last-requeue-failed) |
 
-All of these work only on the disks of the machine they run on. To run one on every
+# System data
+
+Keeping data files that the pipeline needs up to date.
+
+| Tool | What it does | How it runs | Removes data | Details |
+|---|---|---|---|---|
+| `last-iers-update` | Downloads the IERS Earth-orientation files used for the UTC to TT conversion and replaces the installed ones, only if all downloads pass the checks. The previous set is kept in `Time.prev`. | systemd timer, Mondays at ~14:00 UTC (_last-tool_ `1.0.9782.34798`, since 2026-10-13) | no (previous set kept) | [Updating the IERS Earth orientation files](Updating-the-IERS-Earth-orientation-files), [AstroPack #1396](https://github.com/EranOfek/AstroPack/issues/1396) |
+
+The data management tools work only on the disks of the machine they run on. To run one on every
 machine use `last-asocs` (or `last-asroot`), e.g.:
 
 ```
